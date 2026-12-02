@@ -891,7 +891,7 @@ function roleArt(row,id){
 function sceneCollection(parent,group){
   const wrap=details(parent,"Scènes et position de l’avatar",false),grid=el("div",null,wrap);grid.className="assets";
   const extras=config.extra_scenes[group]??=[];
-  const step=10;
+  const step=20;
   let page=0;
   const pager=el("div",null,wrap);
   const previous=el("button","Scènes précédentes",pager);previous.onclick=()=>{page--;draw()};
@@ -947,7 +947,16 @@ function sceneCollection(parent,group){
       if(i>=10)button(tile,"Retirer de la collection",()=>{toggleItem(extras,i,false);delete config.avatar_bounds[item.slot];toggleItem(config.visual_hidden,item.slot,false);draw()});
     }
   }
-  draw();button(wrap,"Ajouter une scène",()=>{extras.push(Date.now());page=Math.floor((9+extras.length)/step);draw();grid.lastElementChild.querySelector("details").open=true;grid.lastElementChild.scrollIntoView({block:"nearest"})});
+  draw();
+  button(wrap,"Ajouter une scène",()=>{
+    const newIndex=10+extras.length;
+    extras.push(Date.now());
+    page=Math.floor(newIndex/step);
+    draw();
+    const tile=grid.lastElementChild;
+    tile.querySelector("details").open=true;
+    tile.scrollIntoView({block:"nearest"});
+  });
 }
 function commandSettings(){
   const p=section("Commandes du serveur");
