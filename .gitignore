@@ -1,0 +1,8 @@
+/target/
+/*.exe
+/*.zip
+/*.log
+*.sqlite3*
+connector.key
+/dist/
+*.baguette

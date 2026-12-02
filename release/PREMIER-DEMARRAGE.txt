@@ -1,0 +1,16 @@
+BAGUETTE — DÉMARRAGE SUR WINDOWS 64 BITS
+
+1. Extrais le ZIP dans un dossier de ton compte Windows où tu peux écrire.
+2. Lance DEMARRER.cmd. L’interface locale s’ouvre à http://127.0.0.1:47931.
+3. Crée ton application et ton bot dans le portail développeur Discord.
+   Dans Connexion, renseigne le token de ton bot et enregistre. Les clés
+   OpenAI et Twitch sont facultatives et se règlent depuis l’interface.
+4. Configure les fonctionnalités et leurs permissions sur ton serveur Discord.
+
+Le dossier de données est %LOCALAPPDATA%\PandoraDiscord. Garde une copie
+de sauvegarde chiffrée et son mot de passe si tu changes de PC. Dans
+Connexion, la restauration recharge aussi les clés déjà enregistrées.
+
+Baguette vérifie la disponibilité d’une mise à jour au démarrage puis
+toutes les 24 heures. Tu peux aussi vérifier dans Connexion. L’installation
+se lance au clic et redémarre le bot.

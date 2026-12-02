@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/baguette.png">
+  <title>Baguette · Centre de commande</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="orb-mark" viewBox="0 0 48 48">
+      <g fill="none" stroke-width="1.8" stroke-linejoin="bevel">
+        <path stroke="#82ac9c" d="m6 32 15-15 23 3-15 15z"/>
+        <path stroke="#a1eace" d="m4 26 15-15 23 3-15 15z"/>
+        <path stroke="#e1f596" d="m2 20 15-15 23 3-15 15z"/>
+      </g>
+    </symbol>
+    <symbol id="orb-connect" viewBox="0 0 64 56">
+      <path d="M10 26h30v13H10zm5 0v-7h20v7m5 6 12-1V13m-5-7h10v8H47z"/>
+    </symbol>
+    <symbol id="orb-gear" viewBox="0 0 64 56">
+      <path d="M27 8h10l2 7 4 2 7-2 5 8-5 5v4l5 5-5 8-7-2-4 2-2 7H27l-2-7-4-2-7 2-5-8 5-5v-4l-5-5 5-8 7 2 4-2z"/>
+      <circle cx="32" cy="30" r="8"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main-content">Aller au contenu</a>
+  <header class="topbar">
+    <a href="#console" class="brand" aria-label="Baguette · Centre de commande">
+      <img src="/baguette.png" alt="">
+      <span>Baguette</span>
+    </a>
+    <div class="server">
+      <a id="connection" href="#connexion"><i class="lamp" aria-hidden="true"></i><span class="connection-copy">Connexion<span id="state">En attente</span></span></a>
+      <select id="guild" aria-label="Serveur Discord" hidden></select>
+    </div>
+  </header>
+  <div class="workspace">
+    <div class="projection">
+      <svg class="projection-frame" aria-hidden="true" preserveAspectRatio="none">
+        <defs><pattern id="grid" width="28" height="24" patternUnits="userSpaceOnUse" patternTransform="skewX(9)"><path d="M0 24V0h28" fill="none" stroke="#76cbac" stroke-opacity=".19" stroke-width="1"/></pattern></defs>
+        <path class="beam"/><path class="rear"/><path class="face"/><path class="mesh" fill="url(#grid)"/><path class="rim" fill="none"/>
+        <path class="emitter"/><path class="emitter-lights"/>
+      </svg>
+      <div class="scan-clip" aria-hidden="true"><div class="scan-screen"></div></div>
+      <div class="frame-content">
+        <div class="nav-slot"><span class="nav-trigger" aria-hidden="true"></span><nav class="module-nav" aria-label="Navigation de la console" hidden></nav></div>
+        <main id="main-content" tabindex="-1"><p class="loading">Ouverture de la console…</p></main>
+      </div>
+    </div>
+  </div>
+  <p role="status" id="notice"></p>
+</body>
+</html>

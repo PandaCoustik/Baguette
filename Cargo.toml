@@ -1,0 +1,25 @@
+[package]
+name = "pandora-discord"
+version = "0.2.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls","json","multipart","stream"] }
+serde = {version="1",features=["derive"]}
+serde_json = "1"
+rusqlite = {version="0.32",features=["bundled","backup","serialize"]}
+ring = "0.17"
+base64 = "0.22"
+uuid = {version="1",features=["v4"]}
+image = {version="0.25",default-features=false,features=["png","jpeg"]}
+ab_glyph = "0.2"
+serenity = {version="0.12",default-features=false,features=["client","gateway","model","rustls_backend"]}
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+chrono-tz = "0.10.4"
+tokio-tungstenite = { version = "0.21", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
